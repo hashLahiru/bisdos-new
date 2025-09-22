@@ -287,25 +287,13 @@
                 console.log('Saved delivery info:', deliveryInfo);
             });
 
-            let cardRoleAndCompany = ' ';
-            if (orderSummary.cardName) {
-                cardRoleAndCompany += orderSummary.cardName;
-                if (orderSummary.cardRole) {
-                    if (orderSummary.cardCompany) {
-                        cardRoleAndCompany += ' | ';
-                        cardRoleAndCompany += orderSummary.cardRole
-                        cardRoleAndCompany += ' | ';
-                        cardRoleAndCompany += orderSummary.cardCompany;
-                    } else {
-                        cardRoleAndCompany += ' | ';
-                        cardRoleAndCompany += orderSummary.cardRole;
-                    }
-                    document.getElementById('card_name').innerText = cardRoleAndCompany;
-                } else {
-                    cardRoleAndCompany += ' | ';
-                    cardRoleAndCompany += orderSummary.cardCompany;
-                }
-            }
+            let cardRoleAndCompany = [];
+
+            if (orderSummary.cardName) cardRoleAndCompany.push(orderSummary.cardName);
+            if (orderSummary.cardRole) cardRoleAndCompany.push(orderSummary.cardRole);
+            if (orderSummary.cardCompany) cardRoleAndCompany.push(orderSummary.cardCompany);
+
+            document.getElementById('card_name').innerText = cardRoleAndCompany.join(' | ');
 
             let packageSummary = '';
             if (orderSummary.package) {

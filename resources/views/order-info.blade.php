@@ -461,7 +461,7 @@
                 packageType: packageType?.value,
                 cardName: cardName,
                 cardRole: cardRole,
-                cardCompany: cardCompany,
+                cardCompany: cardCompany ? cardCompany : '',
                 subtotal: subtotal.toFixed(2),
                 total: total.toFixed(2),
                 blackCardFee: blackCardFee.toFixed(2),
@@ -489,7 +489,6 @@
             form.addEventListener('submit', function(event) {
                 const selectedPackage = document.getElementById('package-select').value;
 
-                // Temporarily remove 'required' from optional fields
                 document.getElementById('shipping-email').removeAttribute('required');
                 document.getElementById('shipping-ln').removeAttribute('required');
 
@@ -500,7 +499,6 @@
                     return false;
                 }
 
-                // Additional package-specific validations
                 if (selectedPackage === 'Classic') {
                     const colorSelected = document.querySelector('input[name="color"]:checked');
                     if (!colorSelected) {
@@ -542,7 +540,6 @@
                     }
                 }
 
-                // If all is good
                 form.classList.add('was-validated');
             });
 

@@ -86,7 +86,7 @@ Route::get('/payment-success', [OrderController::class, 'updatePaymentSucceed'])
 
 
 Route::get('/admin/dashboard', function () {
-    return view('dashboard');
+    return view('admin.dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
