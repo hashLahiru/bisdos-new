@@ -6,6 +6,9 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PromoCodeController;
 
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
+use App\Http\Controllers\Admin\ReferralController as AdminReferralController;
+
 use Illuminate\Http\Request;
 use App\Models\Orders;
 
@@ -90,6 +93,10 @@ Route::get('/admin/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
+    Route::get('/admin/orders', [AdminOrderController::class, 'index'])->name('admin.orderlist');
+    Route::get('/admin/referral-users', [AdminReferralController::class, 'userRefs'])->name('admin.referrallist.users');
+    Route::get('/admin/referral-ambassador', [AdminReferralController::class, 'ambassadorRefs'])->name('admin.referrallist.ambassador');
+
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');

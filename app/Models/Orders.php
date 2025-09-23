@@ -3,10 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Orders extends Model
 {
   protected $table = 'orders';
+
   protected $fillable = [
     'package',
     'color',
@@ -33,5 +35,18 @@ class Orders extends Model
     'is_paid',
     'custom_order_id',
     'used_referral_code',
+    'order_status',
+    'profile_url',
+    'app_bisdos_id',
   ];
+
+  public function user(): BelongsTo
+  {
+    return $this->belongsTo(User::class, 'app_bisdos_id', 'app_bisdos_id');
+  }
+
+  public function referral(): BelongsTo
+  {
+    return $this->belongsTo(Referral::class, 'used_referral_code', 'referral_code');
+  }
 }

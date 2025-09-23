@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class User extends Authenticatable
 {
@@ -15,6 +15,14 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'phone',
+        'user_type',
+        'app_bisdos_id',
+        'acc_bank',
+        'acc_branch',
+        'acc_account_name',
+        'acc_account_no',
+        'status',
     ];
 
     protected $hidden = [
@@ -28,5 +36,15 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function referrals(): HasMany
+    {
+        return $this->hasMany(Referral::class, 'user_id', 'id');
+    }
+
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Orders::class, 'user_id', 'id');
     }
 }

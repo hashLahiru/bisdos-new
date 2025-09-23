@@ -47,17 +47,14 @@
     <link rel="stylesheet" href="assets/icons/cartzilla-icons.min.css">
 
     {{-- <!-- Vendor styles --> --}}
-    {{-- <link rel="stylesheet" href="assets/vendor/swiper/swiper-bundle.min.css"> --}}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" integrity="sha384-..."
         crossorigin="anonymous" />
 
-    {{-- <link rel="stylesheet" href="assets/vendor/glightbox/glightbox.min.css"> --}}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
 
 
     {{-- <!-- Bootstrap + Theme styles --> --}}
     <link rel="preload" href="assets/css/theme.min.css" as="style">
-    {{-- <link rel="preload" href="assets/css/theme.rtl.min.css" as="style"> --}}
     <link rel="stylesheet" href="assets/css/theme.min.css" id="theme-styles">
     <link rel="stylesheet" href="assets/css/custom.css">
 
@@ -70,7 +67,6 @@
     <script src="assets/js/customizer.min.js"></script>
 
 </head>
-
 
 <body>
     <div id="preloader" class="preloader-custom">
